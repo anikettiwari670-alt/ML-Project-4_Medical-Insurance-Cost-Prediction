@@ -14,7 +14,7 @@ scaler = joblib.load("Scaler.pkl")
 model_columns = joblib.load("Model_Columns.pkl")
 
 # UI set up. 
-st.set_page_config(page_title = "Medical Insurance Cost Prediction", page_icon = ":hospital:", layout = "centered")
+
 st.title("🏥 **Medical Insurance Cost Prediction**")
 
 st.write("Enter the Details Below to get an Estimate of the Medical Insurance Cost:")
@@ -49,8 +49,11 @@ if st.button("Predict"):
     input_scaled = scaler.transform(input_final)
 
 # Predict the insurance cost.
-    predicted_cost = model.predict(input_scaled)
+    predicted_cost = np.asarray(model.predict(input_scaled)).reshape(-1)
+    if predicted_cost.size == 0 or not np.isfinite(predicted_cost[0]):
+        st.error("The model returned an invalid cost estimate.")
+        st.stop()
 
 # Display the predicted cost.
     st.subheader("Estimated Medical Insurance Cost:")
-    st.write(f"${predicted_cost[0]:.2f}")
+    st.write(f"${predicted_cost[0]:,.2f}")
