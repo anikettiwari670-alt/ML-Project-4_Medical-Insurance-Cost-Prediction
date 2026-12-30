@@ -32,6 +32,7 @@ except Exception as exc:
 st.title("🏥 **Medical Insurance Cost Prediction**")
 
 st.write("Enter the Details Below to get an Estimate of the Medical Insurance Cost:")
+st.info("This is an educational estimate, not a medical recommendation or an insurer-issued quote.")
 
 # User input fields.
 Age = st.number_input("Age", min_value = 0, max_value = 120)
