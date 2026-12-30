@@ -22,3 +22,5 @@ jobs:
           python-version: "3.12"
       - name: Validate Python source and notebooks
         run: python tests/test_project_integrity.py
+
+# Re-run integrity validation after the app artifact-loading correction.
